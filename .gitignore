@@ -5,3 +5,13 @@ local.properties
 **/build/
 *.jks
 *.keystore
+
+# 交付产物：APK / 源码包只通过 GitHub Release 分发，不进仓库
+dist/
+
+# 构建辅助缓存：恢复构建用的 jar/zip、过去的 Gradle 线程与 lint/测试日志
+# tools/test-diagnostics/ 下只保留说明文档（*.md），已随仓库提交
+tools/download-support/
+tools/test-diagnostics/*.log
+tools/test-diagnostics/*.txt
+tools/test-diagnostics/*.bin
