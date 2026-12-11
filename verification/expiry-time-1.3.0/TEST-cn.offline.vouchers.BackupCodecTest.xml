@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.offline.vouchers.BackupCodecTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-11T00:37:32" hostname="GJCSB-CCCCC" time="2.389">
+  <properties/>
+  <testcase name="expiryTimeRoundTripsAndExplicitNullFallsBackToTheDefault" classname="cn.offline.vouchers.BackupCodecTest" time="2.19"/>
+  <testcase name="rejectsOversizedInputBeforeParsing" classname="cn.offline.vouchers.BackupCodecTest" time="0.065"/>
+  <testcase name="rejectsTruncationTrailingContentAndNonJsonExtensions" classname="cn.offline.vouchers.BackupCodecTest" time="0.035"/>
+  <testcase name="backupRoundTripsNullAndZeroAsDifferentValues" classname="cn.offline.vouchers.BackupCodecTest" time="0.028"/>
+  <testcase name="rejectsDuplicateIdsAndDuplicateJsonFields" classname="cn.offline.vouchers.BackupCodecTest" time="0.022"/>
+  <testcase name="oldBackupsWithoutExpiryTimeStillRestoreWithTheDefault" classname="cn.offline.vouchers.BackupCodecTest" time="0.021"/>
+  <testcase name="rejectsWrongVersionsTypesMissingFieldsEnumsIdsAndDates" classname="cn.offline.vouchers.BackupCodecTest" time="0.027"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,6 @@
+﻿--- dist\voucher-records-1.1.0-debug.apk
+package: name='cn.offline.vouchers' versionCode='2' versionName='1.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+Signer #1 certificate SHA-256 digest: e07fb0c768fb9104837abb19b37f61d20d71b24189c9f5f7e5851b02f06c18ff
+--- dist\voucher-records-1.2.0-debug.apk
+package: name='cn.offline.vouchers' versionCode='3' versionName='1.2.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+Signer #1 certificate SHA-256 digest: e07fb0c768fb9104837abb19b37f61d20d71b24189c9f5f7e5851b02f06c18ff

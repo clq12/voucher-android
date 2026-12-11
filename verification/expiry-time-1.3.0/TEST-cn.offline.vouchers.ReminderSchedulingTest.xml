@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.offline.vouchers.ReminderSchedulingTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-11T00:37:50" hostname="GJCSB-CCCCC" time="1.049">
+  <properties/>
+  <testcase name="dstGapMovesForwardAndTimezoneChangesRecomputeSameLocalTime" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.121"/>
+  <testcase name="scheduleUsesLocalTimeAndDailyMidnightMaintenance" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.033"/>
+  <testcase name="refreshPostsDeepLinkAndPersistsDedupeAcrossFreshPreferences" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.104"/>
+  <testcase name="ruleBoundsAndTimeAreStrict" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.038"/>
+  <testcase name="consumedAlarmReadFailureSchedulesRetryAndRecoveryPostsOnce" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.083"/>
+  <testcase name="receiverRebuildsOnRebootTimezoneAndPackageAndNeverThrowsOnRejectedWork" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.091"/>
+  <testcase name="catchesOnlyTodayOrYesterdayAndNeverExpiredUsedMissingDateOrOff" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.035"/>
+  <testcase name="blockedChannelDoesNotConsumeDedupe" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.059"/>
+  <testcase name="staleDateOrTitleNotificationClearsWithoutReplayingDeliveredToken" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.072"/>
+  <testcase name="schedulesSingleStableAlarmWithInexactFallback" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.079"/>
+  <testcase name="deniedPermissionDoesNotConsumeDedupeAndExplicitGrantAllowsRetry" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.051"/>
+  <testcase name="defaultsAndOverridesPersistSeparatelyAndCalendarStartsOff" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.049"/>
+  <testcase name="readFailurePreservesExistingAlarmAndNotificationAndDedupe" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.057"/>
+  <testcase name="enqueueFinishesAfterReadFailureAndUnhandledProviderFailure" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.052"/>
+  <testcase name="disableAndPerRecordOffClearActiveNotificationsWithoutChangingRecords" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.067"/>
+  <testcase name="staleAlarmRevalidatesFreshStatusAndClearsOldNotification" classname="cn.offline.vouchers.ReminderSchedulingTest" time="0.056"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { act=android.intent.action.BOOT_COMPLETED cmp=cn.offline.vouchers/.ReminderReceiver }; Matching wrappers: [Wrapper[receiver=[cn.offline.vouchers.ReminderReceiver@733be389], context=[android.app.ContextImpl@7088356c], intentFilter=[android.content.IntentFilter@3bd1b684]]]
+Intent = Intent { act=android.intent.action.MY_PACKAGE_REPLACED cmp=cn.offline.vouchers/.ReminderReceiver }; Matching wrappers: [Wrapper[receiver=[cn.offline.vouchers.ReminderReceiver@733be389], context=[android.app.ContextImpl@7088356c], intentFilter=[android.content.IntentFilter@3bd1b684]]]
+Intent = Intent { act=android.intent.action.TIMEZONE_CHANGED cmp=cn.offline.vouchers/.ReminderReceiver }; Matching wrappers: [Wrapper[receiver=[cn.offline.vouchers.ReminderReceiver@733be389], context=[android.app.ContextImpl@7088356c], intentFilter=[android.content.IntentFilter@3bd1b684]]]
+Intent = Intent { act=android.intent.action.TIME_SET cmp=cn.offline.vouchers/.ReminderReceiver }; Matching wrappers: [Wrapper[receiver=[cn.offline.vouchers.ReminderReceiver@733be389], context=[android.app.ContextImpl@7088356c], intentFilter=[android.content.IntentFilter@3bd1b684]]]
+Intent = Intent { act=android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED cmp=cn.offline.vouchers/.ReminderReceiver }; Matching wrappers: [Wrapper[receiver=[cn.offline.vouchers.ReminderReceiver@733be389], context=[android.app.ContextImpl@7088356c], intentFilter=[android.content.IntentFilter@3bd1b684]]]
+Intent = Intent { act=cn.offline.vouchers.REMINDER_ALARM cmp=cn.offline.vouchers/.ReminderReceiver }; Matching wrappers: [Wrapper[receiver=[cn.offline.vouchers.ReminderReceiver@1ad2948e], context=[android.app.ContextImpl@77e91bf5], intentFilter=[android.content.IntentFilter@1e9899d1]]]
+]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.offline.vouchers.VoucherStoreTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-11T00:37:51" hostname="GJCSB-CCCCC" time="0.436">
+  <properties/>
+  <testcase name="rejectsPreviewAfterLocalDataChanges" classname="cn.offline.vouchers.VoucherStoreTest" time="0.084"/>
+  <testcase name="newerSchemaIsRejectedWithoutDestructiveFallback" classname="cn.offline.vouchers.VoucherStoreTest" time="0.054"/>
+  <testcase name="statusAndUndoPersistAndRejectSubsequentEdits" classname="cn.offline.vouchers.VoucherStoreTest" time="0.046"/>
+  <testcase name="migrationFromSchemaOneAddsDefaultExpiryTimeAndKeepsData" classname="cn.offline.vouchers.VoucherStoreTest" time="0.048"/>
+  <testcase name="previewAndCancelDoNotWriteAndMergeKeepsLocalConflicts" classname="cn.offline.vouchers.VoucherStoreTest" time="0.06"/>
+  <testcase name="failedMidImportRollsBackEveryInsertAndPreservesLocalData" classname="cn.offline.vouchers.VoucherStoreTest" time="0.064"/>
+  <testcase name="failedAndStaleUpdatesKeepOriginalNullValuesAndCreationTime" classname="cn.offline.vouchers.VoucherStoreTest" time="0.035"/>
+  <testcase name="corruptExistingDatabaseIsNotDeletedOrReplacedByEmptyData" classname="cn.offline.vouchers.VoucherStoreTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

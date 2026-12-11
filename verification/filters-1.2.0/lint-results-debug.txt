@@ -1,0 +1,52 @@
+C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\src\main\java\cn\offline\vouchers\ReminderCoordinator.kt:93: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+    fun cancel() { manager.cancel(pending());state.edit().remove("alarmAt").commit() }
+                                                                            ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\build.gradle.kts:9: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 35
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\src\main\java\cn\offline\vouchers\MainActivity.kt:119: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+ val name=field("name","名称（必填）",v?.name?:"");b.addView(text("分类"));categorySpinner=spinner(Category.values().map{it.label},(Category.values().indexOfFirst{it.key==v?.category}).let{if(it<0)Category.OTHER.ordinal else it}){};b.addView(categorySpinner,LinearLayout.LayoutParams(-1,dp(48)));field("amount","金额（元，可空）",v?.amountCents?.let{"%d.%02d".format(Locale.ROOT,it/100,it%100)}?:"",type=InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL);val date=field("date","到期日 YYYY-MM-DD，可空",v?.expiryDate?:"");date.setOnClickListener{val d=runCatching{VoucherRules.parseDate(date.text.toString())}.getOrNull()?:LocalDate.now();DatePickerDialog(this,{_,y,m,x->date.setText("%04d-%02d-%02d".format(Locale.ROOT,y,m+1,x))},d.year,d.monthValue-1,d.dayOfMonth).show()};b.addView(button("选择到期日"){date.performClick()});b.addView(button("清除到期日"){date.setText("")});field("scope","适用范围（最多500字）",v?.scope?:"",2);b.addView(text("状态"));statusSpinner=spinner(VoucherStatus.values().map{it.label},(VoucherStatus.values().indexOfFirst{it.key==v?.status}).coerceAtLeast(0)){};b.addView(statusSpinner,LinearLayout.LayoutParams(-1,dp(48)));field("notes","备注（最多2000字）",v?.notes?:"",4);sc.addView(b);root.addView(sc,LinearLayout.LayoutParams(-1,0,1f));val r=LinearLayout(this);r.addView(button("取消"){onBackPressed()},LinearLayout.LayoutParams(0,dp(50),1f));r.addView(button("保存"){saveForm()},LinearLayout.LayoutParams(0,dp(50),1f));root.addView(r);if(state!=null){categorySpinner?.setSelection(state.getInt("cat",0));statusSpinner?.setSelection(state.getInt("st",0))};name.requestFocus()}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~
+C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\src\main\java\cn\offline\vouchers\ReminderSettingsActivity.kt:129: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text="通知总开关：${if(preferences.notifications)"开" else "关"}\n通知权限/渠道：${notices.blockedReason() ?: "可发送（横幅取决于系统设置）"}\n精确提醒：${if(ReminderAlarm(this).exactAllowed())"允许" else "未授权，使用可能延迟的非精确提醒"}\n日历总开关：${if(preferences.calendarEnabled)"开" else "关"}\n日历账户：${preferences.selectedCalendar?.let{"${it.name} / ${it.account}"} ?: "未选择"}\n最近刷新：$last\n${preferences.error.ifBlank{"当前无已记录错误"}}"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 4 warnings

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.offline.vouchers.VoucherStoreTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T11:37:32" hostname="MS-IVYYZEENJBON" time="2.192">
+  <properties/>
+  <testcase name="rejectsPreviewAfterLocalDataChanges" classname="cn.offline.vouchers.VoucherStoreTest" time="1.97"/>
+  <testcase name="newerSchemaIsRejectedWithoutDestructiveFallback" classname="cn.offline.vouchers.VoucherStoreTest" time="0.043"/>
+  <testcase name="statusAndUndoPersistAndRejectSubsequentEdits" classname="cn.offline.vouchers.VoucherStoreTest" time="0.035"/>
+  <testcase name="previewAndCancelDoNotWriteAndMergeKeepsLocalConflicts" classname="cn.offline.vouchers.VoucherStoreTest" time="0.04"/>
+  <testcase name="failedMidImportRollsBackEveryInsertAndPreservesLocalData" classname="cn.offline.vouchers.VoucherStoreTest" time="0.033"/>
+  <testcase name="failedAndStaleUpdatesKeepOriginalNullValuesAndCreationTime" classname="cn.offline.vouchers.VoucherStoreTest" time="0.032"/>
+  <testcase name="corruptExistingDatabaseIsNotDeletedOrReplacedByEmptyData" classname="cn.offline.vouchers.VoucherStoreTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

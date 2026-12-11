@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 8.7.2">
+
+    <issue
+        id="ApplySharedPref"
+        severity="Warning"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        category="Correctness"
+        priority="6"
+        summary="Use `apply()` on `SharedPreferences`"
+        explanation="Consider using `apply()` instead of `commit` on shared preferences. Whereas `commit` blocks and writes its data to persistent storage immediately, `apply` will handle it in the background."
+        errorLine1="    fun cancel() { manager.cancel(pending());state.edit().remove(&quot;alarmAt&quot;).commit() }"
+        errorLine2="                                                                            ~~~~~~~~">
+        <location
+            file="C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\src\main\java\cn\offline\vouchers\ReminderCoordinator.kt"
+            line="93"
+            column="77"/>
+    </issue>
+
+    <issue
+        id="OldTargetApi"
+        severity="Warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+        category="Correctness"
+        priority="6"
+        summary="Target SDK attribute is not targeting latest version"
+        explanation="When your application runs on a version of Android that is more recent than your `targetSdkVersion` specifies that it has been tested with, various compatibility modes kick in. This ensures that your application continues to work, but it may look out of place. For example, if the `targetSdkVersion` is less than 14, your app may get an option button in the UI.&#xA;&#xA;To fix this issue, set the `targetSdkVersion` to the highest available value. Then test your app to make sure everything works correctly. You may want to consult the compatibility notes to see what changes apply to each version you are adding support for: https://developer.android.com/reference/android/os/Build.VERSION_CODES.html as well as follow this guide:&#xA;https://developer.android.com/distribute/best-practices/develop/target-sdk.html"
+        url="https://developer.android.com/distribute/best-practices/develop/target-sdk.html"
+        urls="https://developer.android.com/distribute/best-practices/develop/target-sdk.html,https://developer.android.com/reference/android/os/Build.VERSION_CODES.html"
+        errorLine1="        targetSdk = 35"
+        errorLine2="        ~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\build.gradle.kts"
+            line="9"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1=" val name=field(&quot;name&quot;,&quot;名称（必填）&quot;,v?.name?:&quot;&quot;);b.addView(text(&quot;分类&quot;));categorySpinner=spinner(Category.values().map{it.label},(Category.values().indexOfFirst{it.key==v?.category}).let{if(it&lt;0)Category.OTHER.ordinal else it}){};b.addView(categorySpinner,LinearLayout.LayoutParams(-1,dp(48)));field(&quot;amount&quot;,&quot;金额（元，可空）&quot;,v?.amountCents?.let{&quot;%d.%02d&quot;.format(Locale.ROOT,it/100,it%100)}?:&quot;&quot;,type=InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL);val date=field(&quot;date&quot;,&quot;到期日 YYYY-MM-DD，可空&quot;,v?.expiryDate?:&quot;&quot;);date.setOnClickListener{val d=runCatching{VoucherRules.parseDate(date.text.toString())}.getOrNull()?:LocalDate.now();DatePickerDialog(this,{_,y,m,x->date.setText(&quot;%04d-%02d-%02d&quot;.format(Locale.ROOT,y,m+1,x))},d.year,d.monthValue-1,d.dayOfMonth).show()};b.addView(button(&quot;选择到期日&quot;){date.performClick()});b.addView(button(&quot;清除到期日&quot;){date.setText(&quot;&quot;)});field(&quot;time&quot;,&quot;到期时间 HH:mm（默认 23:59）&quot;,state?.getString(&quot;ftime&quot;)?:v?.expiryTime?:VoucherRules.DEFAULT_EXPIRY_TIME);b.addView(text(&quot;到期日只到日期；到期时间默认当天 23:59，过了这个时间就算到期。&quot;));field(&quot;scope&quot;,&quot;适用范围（最多500字）&quot;,v?.scope?:&quot;&quot;,2);b.addView(text(&quot;状态&quot;));statusSpinner=spinner(VoucherStatus.values().map{it.label},(VoucherStatus.values().indexOfFirst{it.key==v?.status}).coerceAtLeast(0)){};b.addView(statusSpinner,LinearLayout.LayoutParams(-1,dp(48)));field(&quot;notes&quot;,&quot;备注（最多2000字）&quot;,v?.notes?:&quot;&quot;,4);sc.addView(b);root.addView(sc,LinearLayout.LayoutParams(-1,0,1f));val r=LinearLayout(this);r.addView(button(&quot;取消&quot;){onBackPressed()},LinearLayout.LayoutParams(0,dp(50),1f));r.addView(button(&quot;保存&quot;){saveForm()},LinearLayout.LayoutParams(0,dp(50),1f));root.addView(r);if(state!=null){categorySpinner?.setSelection(state.getInt(&quot;cat&quot;,0));statusSpinner?.setSelection(state.getInt(&quot;st&quot;,0))};name.requestFocus()}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\src\main\java\cn\offline\vouchers\MainActivity.kt"
+            line="119"
+            column="680"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="        status.text=&quot;通知总开关：${if(preferences.notifications)&quot;开&quot; else &quot;关&quot;}\n通知权限/渠道：${notices.blockedReason() ?: &quot;可发送（横幅取决于系统设置）&quot;}\n精确提醒：${if(ReminderAlarm(this).exactAllowed())&quot;允许&quot; else &quot;未授权，使用可能延迟的非精确提醒&quot;}\n日历总开关：${if(preferences.calendarEnabled)&quot;开&quot; else &quot;关&quot;}\n日历账户：${preferences.selectedCalendar?.let{&quot;${it.name} / ${it.account}&quot;} ?: &quot;未选择&quot;}\n最近刷新：$last\n${preferences.error.ifBlank{&quot;当前无已记录错误&quot;}}&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Administrator\Documents\deepseek-harness\default-workspace\voucher-android\app\src\main\java\cn\offline\vouchers\ReminderSettingsActivity.kt"
+            line="129"
+            column="21"/>
+    </issue>
+
+</issues>

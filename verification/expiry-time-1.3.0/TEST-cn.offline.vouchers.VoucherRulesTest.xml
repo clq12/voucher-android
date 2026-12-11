@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cn.offline.vouchers.VoucherRulesTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-11T00:37:51" hostname="GJCSB-CCCCC" time="0.015">
+  <properties/>
+  <testcase name="expiryDateAndTimeMustBePresentTogether" classname="cn.offline.vouchers.VoucherRulesTest" time="0.004"/>
+  <testcase name="filteringCombinesTextCategoryStatusAndDueAndKeepsNullsLast" classname="cn.offline.vouchers.VoucherRulesTest" time="0.004"/>
+  <testcase name="dueFiltersUseUnusedStatusAndCalendarBoundaries" classname="cn.offline.vouchers.VoucherRulesTest" time="0.004"/>
+  <testcase name="dateParsingAndDueBoundariesUseCalendarDays" classname="cn.offline.vouchers.VoucherRulesTest" time="0.001"/>
+  <testcase name="searchTreatsPercentAndUnderscoreAsLiteralAndSearchesNotesIgnoringCase" classname="cn.offline.vouchers.VoucherRulesTest" time="0.0"/>
+  <testcase name="stableSortPlacesMissingValuesLastAndUsesIdForTies" classname="cn.offline.vouchers.VoucherRulesTest" time="0.0"/>
+  <testcase name="amountIsExactAndDistinguishesNullFromZero" classname="cn.offline.vouchers.VoucherRulesTest" time="0.001"/>
+  <testcase name="expiryTimeRejectsOutOfRangeAndMalformedValues" classname="cn.offline.vouchers.VoucherRulesTest" time="0.0"/>
+  <testcase name="expiryTimeDefaultsToLastMinuteAndKeepsExplicitValue" classname="cn.offline.vouchers.VoucherRulesTest" time="0.0"/>
+  <testcase name="expirySortUsesAmountAscendingAsSecondaryKey" classname="cn.offline.vouchers.VoucherRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

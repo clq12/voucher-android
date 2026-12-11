@@ -1,0 +1,3 @@
+﻿证书 SHA-256 对比（新 1.3.0：e07fb0c768fb9104837abb19b37f61d20d71b24189c9f5f7e5851b02f06c18ff）
+dist\voucher-records-1.2.0-debug.apk => Signer #1 certificate SHA-256 digest: e07fb0c768fb9104837abb19b37f61d20d71b24189c9f5f7e5851b02f06c18ff
+dist\voucher-records-1.1.0-debug.apk => Signer #1 certificate SHA-256 digest: e07fb0c768fb9104837abb19b37f61d20d71b24189c9f5f7e5851b02f06c18ff
